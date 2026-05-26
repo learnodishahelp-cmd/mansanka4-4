@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ଶ୍ରେଣୀ ୪ - ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା | Class 4 Math</title>
+    <style>
+        :root {
+            --bg: #fff8f0;
+            --card-bg: #ffffff;
+            --primary: #e65100;
+            --primary-light: #fff3e0;
+            --secondary: #2e7d32;
+            --accent: #f9a825;
+            --text: #3e2723;
+            --text-light: #5d4037;
+            --border: #ffe0b2;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --font-odia: 'Noto Sans Oriya', 'Noto Sans', 'Arial Unicode MS', sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-odia);
+            background: linear-gradient(160deg, #fff8f0 0%, #fff3e0 30%, #fce4c8 60%, #fff8f0 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 12px;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Decorative background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -120px;
+            right: -80px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 152, 0, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -100px;
+            left: -60px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(46, 125, 50, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 18px 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #f44336, #ff9800, #4caf50, #ff9800);
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+        .header .icon-row {
+            font-size: 40px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .header h1 {
+            font-size: clamp(1.6rem, 4vw, 2rem);
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+        }
+        .header .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            font-weight: 500;
+        }
+        .header .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        /* Video Card */
+        .video-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            /* 16:9 */
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0;
+        }
+        .video-info {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fffdf7;
+            border-top: 1px solid var(--border);
+        }
+        .video-info .play-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #ff5252;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(255, 82, 82, 0);
+            }
+        }
+        .video-info .play-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #fff;
+        }
+        .video-info .info-text {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-info .part-label {
+            font-size: 0.75rem;
+            color: #e65100;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .video-info .part-title {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 4px 2px 8px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* IE */
+        }
+        .tabs-nav::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari */;
+        }
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 11px 18px;
+            border-radius: 30px;
+            border: 2px solid #e0d5c5;
+            background: #fdfaf5;
+            color: var(--text-light);
+            font-family: var(--font-odia);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+            position: relative;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .tab-btn:hover {
+            background: #fff8ee;
+            border-color: #ffcc80;
+            color: #e65100;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 14px rgba(230, 81, 0, 0.35);
+            transform: translateY(-2px);
+        }
+        .tab-btn .tab-emoji {
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .info-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px 14px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        .info-card .card-emoji {
+            font-size: 36px;
+            margin-bottom: 6px;
+        }
+        .info-card h3 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .info-card p {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+        .info-card.card-green h3 {
+            color: var(--secondary);
+        }
+        .info-card.card-green {
+            border-color: #c8e6c9;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 8px 4px 20px;
+            font-size: 0.75rem;
+            color: #9e8c7a;
+            letter-spacing: 0.03em;
+        }
+        .footer span {
+            color: #e65100;
+            font-weight: 600;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 420px) {
+            .app-container {
+                gap: 12px;
+            }
+            .header {
+                padding: 16px 12px 12px;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .header .icon-row {
+                font-size: 32px;
+                gap: 8px;
+            }
+            .tab-btn {
+                padding: 9px 14px;
+                font-size: 0.8rem;
+            }
+            .info-cards {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .info-card {
+                padding: 12px 10px;
+            }
+            .video-info {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .video-info .play-icon {
+                width: 30px;
+                height: 30px;
+            }
+            .video-info .part-title {
+                font-size: 0.85rem;
+            }
+        }
+        @media (min-width: 421px) and (max-width: 768px) {
+            .app-container {
+                max-width: 560px;
+            }
+        }
+        @media (min-width: 769px) {
+            .app-container {
+                max-width: 620px;
+            }
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="icon-row">📐 ➗ ✖️ ➕</div>
+            <h1>ଶ୍ରେଣୀ ୪ - ଗଣିତ</h1>
+            <p class="subtitle">ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା</p>
+            <span class="badge">📚 ଓଡ଼ିଆ ମାଧ୍ୟମ</span>
+        </header>
+
+        <!-- Topic Info Cards -->
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="card-emoji">🧠</div>
+                <h3>ମାନସାଙ୍କ</h3>
+                <p>ମନେ ମନେ ହିସାବ କରିବା ଶିଖନ୍ତୁ</p>
+            </div>
+            <div class="info-card card-green">
+                <div class="card-emoji">➗</div>
+                <h3>ଭାଗକ୍ରିୟା</h3>
+                <p>ଭାଗ କରିବାର ସହଜ ଉପାୟ</p>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs-nav" id="tabsNav">
+            <button class="tab-btn active" data-part="1" data-video-id="38M_7yQVaEA" onclick="switchPart(1, '38M_7yQVaEA', this)">
+                <span class="tab-emoji">🔢</span> ଭାଗ ୧
+            </button>
+            <button class="tab-btn" data-part="2" data-video-id="qSF4hmJ2a0c" onclick="switchPart(2, 'qSF4hmJ2a0c', this)">
+                <span class="tab-emoji">📝</span> ଭାଗ ୨
+            </button>
+            <button class="tab-btn" data-part="3" data-video-id="2W87Wjb6d6U" onclick="switchPart(3, '2W87Wjb6d6U', this)">
+                <span class="tab-emoji">🎯</span> ଭାଗ ୩
+            </button>
+            <button class="tab-btn" data-part="4" data-video-id="NguqpludhsA" onclick="switchPart(4, 'NguqpludhsA', this)">
+                <span class="tab-emoji">💡</span> ଭାଗ ୪
+            </button>
+            <button class="tab-btn" data-part="5" data-video-id="eLICZlgQbXs" onclick="switchPart(5, 'eLICZlgQbXs', this)">
+                <span class="tab-emoji">🏆</span> ଭାଗ ୫
+            </button>
+        </nav>
+
+        <!-- Video Player Card -->
+        <div class="video-card" id="videoCard">
+            <div class="video-wrapper">
+                <iframe
+                id="videoIframe"
+                src="https://www.youtube.com/embed/38M_7yQVaEA?rel=0&modestbranding=1&autoplay=0"
+                title="ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ଭାଗ ୧"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+            loading="lazy">
+        </iframe>
+    </div>
+    <div class="video-info">
+        <div class="play-icon">
+            <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"/></svg>
+        </div>
+        <div class="info-text">
+            <span class="part-label" id="partLabel">ଭାଗ ୧</span>
+            <div class="part-title" id="partTitle">ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ପ୍ରଥମ ଭାଗ</div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    ✨ ଶ୍ରେଣୀ ୪ ପିଲାଙ୍କ ପାଇଁ <span>ଓଡ଼ିଆ ଗଣିତ ଶିକ୍ଷା</span> | ସମସ୍ତ ଭିଡିଓ ଦେଖନ୍ତୁ ✨
+</footer>
+</div>
+
+<script>
+    // Video data
+    const videoData = {
+        1: {
+            id: '38M_7yQVaEA',
+            title: 'ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ପ୍ରଥମ ଭାଗ',
+            label: 'ଭାଗ ୧',
+            emoji: '🔢'
+        },
+        2: {
+            id: 'qSF4hmJ2a0c',
+            title: 'ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ଦ୍ୱିତୀୟ ଭାଗ',
+            label: 'ଭାଗ ୨',
+            emoji: '📝'
+        },
+        3: {
+            id: '2W87Wjb6d6U',
+            title: 'ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ତୃତୀୟ ଭାଗ',
+            label: 'ଭାଗ ୩',
+            emoji: '🎯'
+        },
+        4: {
+            id: 'NguqpludhsA',
+            title: 'ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ଚତୁର୍ଥ ଭାଗ',
+            label: 'ଭାଗ ୪',
+            emoji: '💡'
+        },
+        5: {
+            id: 'eLICZlgQbXs',
+            title: 'ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା - ପଞ୍ଚମ ଭାଗ',
+            label: 'ଭାଗ ୫',
+            emoji: '🏆'
+        }
+    };
+
+    let currentPart = 1;
+    let isSwitching = false;
+
+    function switchPart(partNumber, videoId, btnElement) {
+        // Prevent rapid switching
+        if (isSwitching || partNumber === currentPart) return;
+        isSwitching = true;
+
+        // Update all tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (btnElement) btnElement.classList.add('active');
+
+        // Update current part
+        currentPart = partNumber;
+
+        // Get video data
+        const data = videoData[partNumber];
+
+        // Update iframe src
+        const iframe = document.getElementById('videoIframe');
+        const newSrc = `https://www.youtube.com/embed/${data.id}?rel=0&modestbranding=1&autoplay=0`;
+        iframe.src = newSrc;
+
+        // Update info text
+        document.getElementById('partLabel').textContent = data.label;
+        document.getElementById('partTitle').textContent = data.title;
+
+        // Add a subtle pulse animation to the video card
+        const videoCard = document.getElementById('videoCard');
+        videoCard.style.transform = 'scale(1.015)';
+        videoCard.style.transition = 'transform 0.2s ease-out';
+        setTimeout(() => {
+            videoCard.style.transform = 'scale(1)';
+        }, 200);
+
+        // Scroll the active tab into view smoothly
+        if (btnElement) {
+            btnElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        // Allow switching again after a short delay
+        setTimeout(() => {
+            isSwitching = false;
+        }, 400);
+
+        // Haptic feedback for mobile (if supported)
+        if (navigator.vibrate) {
+            navigator.vibrate(8);
+        }
+    }
+
+    // Initialize: ensure first tab is active and video is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        const firstTab = document.querySelector('.tab-btn[data-part="1"]');
+        if (firstTab) firstTab.classList.add('active');
+        document.getElementById('partLabel').textContent = videoData[1].label;
+        document.getElementById('partTitle').textContent = videoData[1].title;
+        currentPart = 1;
+    });
+
+    // Handle touch events for smoother mobile experience
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('touchstart', function(e) {
+            this.style.transform = 'scale(0.94)';
+            this.style.transition = 'transform 0.1s ease';
+        }, { passive: true });
+        btn.addEventListener('touchend', function(e) {
+            this.style.transform = '';
+            this.style.transition = 'transform 0.2s ease';
+        }, { passive: true });
+        btn.addEventListener('touchcancel', function(e) {
+            this.style.transform = '';
+            this.style.transition = 'transform 0.2s ease';
+        }, { passive: true });
+    });
+
+    // Keyboard navigation support
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' && currentPart < 5) {
+            e.preventDefault();
+            const nextPart = currentPart + 1;
+            const nextBtn = document.querySelector(`.tab-btn[data-part="${nextPart}"]`);
+            switchPart(nextPart, videoData[nextPart].id, nextBtn);
+        } else if (e.key === 'ArrowLeft' && currentPart > 1) {
+            e.preventDefault();
+            const prevPart = currentPart - 1;
+            const prevBtn = document.querySelector(`.tab-btn[data-part="${prevPart}"]`);
+            switchPart(prevPart, videoData[prevPart].id, prevBtn);
+        }
+    });
+
+    console.log('✅ ଶ୍ରେଣୀ ୪ ଗଣିତ ଆପ୍ ପ୍ରସ୍ତୁତ | Class 4 Math App Ready - ମାନସାଙ୍କ ଓ ଭାଗକ୍ରିୟା');
+    console.log('📺 ୫ଟି ଭିଡିଓ ଉପଲବ୍ଧ | 5 Videos Available');
+</script>
+</body>
+</html>
